@@ -130,6 +130,8 @@ def run_suite(metadata_mode=None, failure_model=None, group_fairness_tracking=No
 
 
     rows = []
+    result_fields = [
+        "N", "m", "split_mode", "labels_per_client", "selector",  "noise_pct", "seed",
         "metadata_mode", "failure_model",
         "return_code", "ross_accuracy_last", "stdout_tail", "stderr_tail",
         "metrics_path", "final_metrics_path"
@@ -155,7 +157,7 @@ def run_suite(metadata_mode=None, failure_model=None, group_fairness_tracking=No
                                         "LOGICAL_CLIENT_COUNT": n,
                                         "LOGICAL_SELECTED_PER_ROUND": m,
                                         "LOGICAL_LABELS_PER_CLIENT": labels_per_client,
-                                        "PHYSICAL_CONTAINER_LIMIT": 10,
+                                        "PHYSICAL_CONTAINER_LIMIT": 3,
                                         "LOGICAL_SPLIT_MODE": split,
                                         "SELECTOR_MODE": selector_env.get("SELECTOR_MODE", selector),
                                         "CORRELATION_NOISE_PCT": noise,

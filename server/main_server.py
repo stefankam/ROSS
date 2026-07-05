@@ -420,11 +420,11 @@ def run_federated_training():
     ross_accuracy_log = []
     psp_baseline_accuracy_log = []
     oort_accuracy_log = []
-    awpsp_instant_fairness_log = []
-    psp_instant_fairness_log = []
-    oort_instant_fairness_log = []
     ross_instant_fairness_log = []
     psp_baseline_instant_fairness_log = []
+    oort_instant_fairness_log = []
+    ross_cumul_fairness_log = []
+    psp_baseline_cumul_fairness_log = []
     oort_cumul_fairness_log = []
     corr_failure_log = []
     ross_covered_labels_log = []
@@ -1084,9 +1084,6 @@ def run_federated_training():
             avg_within_class_var, fairness_inter_class = compute_logical_model_loss_fairness(
                 psp_baseline_model,
                 selected_psp_baseline,
-                logical_loss_history_psp,
-                logical_client_ids,
-            )
                 logical_loss_history_psp,
                 logical_client_ids,
             )

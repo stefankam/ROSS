@@ -280,7 +280,7 @@ class TopologyProvider:
                if logical_labels_per_client is not None:
                   data["logical_labels_per_client"] = int(logical_labels_per_client)
 
-               response = requests.post(url, data=data, files=files, timeout=5000)
+               response = requests.post(url, data=data, files=files, timeout=500)
 
                if response.status_code == 200:
                   return torch.load(io.BytesIO(response.content), map_location="cpu")
